@@ -1,0 +1,879 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pradyumna Senapati personal Portfolio</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" type="image/png" href="./assets/images/favicon/favicon-96x96.png" sizes="96x96" />
+    <link rel="icon" type="image/svg+xml" href="./assets/images/favicon/favicon.svg" />
+    <link rel="shortcut icon" href="./assets/images/favicon/favicon.ico" />
+    <link rel="apple-touch-icon" sizes="180x180" href="./assets/images/favicon/apple-touch-icon.png" />
+    <meta name="apple-mobile-web-app-title" content="Pradyumna" />
+    <link rel="manifest" href="./assets/images/favicon/site.webmanifest" />
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: #080808;
+            color: #fff;
+        }
+
+        /* Toast Notification */
+        #toast {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 16px 24px;
+            border-radius: 8px;
+            color: white;
+            font-weight: 500;
+            z-index: 9999;
+            transform: translateX(200%);
+            transition: transform 0.4s ease-out;
+        }
+
+        #toast.show {
+            transform: translateX(0);
+        }
+
+        #toast.success {
+            background-color: #28a745;
+        }
+
+        #toast.error {
+            background-color: #dc3545;
+        }
+
+        #header {
+            width: 100%;
+            height: 100vh;
+            background-image: url("./assets/images/me1.png");
+            background-size: cover;
+            background-position: center;
+        }
+
+        .container {
+            padding: 10px 10%;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            font-size: 35px;
+            color: #fff;
+            text-decoration: none;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .logo span {
+            color: #ff004f;
+        }
+
+        nav ul li {
+            display: inline-block;
+            list-style: none;
+            margin: 10px 20px;
+        }
+
+        nav ul li a {
+            color: #fff;
+            text-decoration: none;
+            font-size: 18px;
+            position: relative;
+        }
+
+        nav ul li a::after {
+            content: '';
+            width: 0;
+            height: 3px;
+            background: #ff004f;
+            position: absolute;
+            left: 0;
+            bottom: -6px;
+            transition: 0.5s;
+        }
+
+        nav ul li a:hover::after {
+            width: 100%;
+        }
+
+        .header-text {
+            margin-top: 20%;
+            font-size: 30px;
+        }
+
+        .header-text h1 {
+            font-size: 60px;
+            margin-top: 20px;
+        }
+
+        .header-text h1 span {
+            color: #ff004f;
+        }
+
+        /* About Section */
+        #about {
+            padding: 80px 0;
+            color: #ababab;
+            min-height: 100vh;
+        }
+
+        .row {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+
+        .about-col-1 {
+            flex-basis: 35%;
+        }
+
+        .about-col-1 img {
+            width: 100%;
+            border-radius: 15px;
+        }
+
+        .about-col-2 {
+            flex-basis: 60%;
+        }
+
+        .sub-title {
+            font-size: 60px;
+            font-weight: 600;
+            color: #fff;
+        }
+
+        .tab-titles {
+            display: flex;
+            margin: 20px 0 20px;
+            flex-wrap: wrap;
+        }
+
+        .tab-links {
+            margin-right: 30px;
+            font-size: 18px;
+            font-weight: 500;
+            cursor: pointer;
+            position: relative;
+            white-space: nowrap;
+        }
+
+        .tab-links::after {
+            content: '';
+            width: 0;
+            height: 3px;
+            background: #ff004f;
+            position: absolute;
+            left: 0;
+            bottom: -8px;
+            transition: 0.5s;
+        }
+
+        .tab-links.active-link::after {
+            width: 50%;
+        }
+
+        .tab-contents ul li {
+            list-style: none;
+            margin: 12px 0;
+            line-height: 1.5;
+        }
+
+        .tab-contents ul li span {
+            color: #ff004f;
+            font-weight: 600;
+            display: block;
+            font-size: 14px;
+            margin-bottom: 4px;
+        }
+
+        .tab-contents {
+            display: none;
+        }
+
+        .tab-contents.active-tab {
+            display: block;
+        }
+
+        /* Services Section */
+        #services {
+            padding: 80px 0;
+            min-height: 100vh;
+        }
+
+        .services {
+            padding: 30px 0;
+        }
+
+        .services-list {
+            display: grid;
+            grid-gap: 40px;
+            margin-top: 50px;
+        }
+
+        .services-list {
+            grid-template-columns: 1fr;
+        }
+
+        @media (min-width: 601px) {
+            .services-list {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (min-width: 992px) {
+            .services-list {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        .services-list div {
+            background: #262626;
+            padding: 40px;
+            font-size: 13px;
+            font-weight: 300;
+            border-radius: 10px;
+            transition: background 0.5s, transform 0.5s;
+        }
+
+        .services-list div i {
+            font-size: 50px;
+            margin-bottom: 30px;
+            color: #ff004f;
+        }
+
+        .services-list div h2 {
+            font-size: 30px;
+            font-weight: 500;
+            margin-bottom: 15px;
+        }
+
+        .services-list div:hover {
+            background-color: #3a0023;
+            transform: translateY(-10px);
+        }
+
+        /* Portfolio Section */
+        #portfolio {
+            padding: 80px 0;
+            min-height: 100vh;
+        }
+
+        .work-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            grid-gap: 40px;
+            margin-top: 50px;
+        }
+
+        .work {
+            border-radius: 10px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Portfolio Section - Fixed Image Size */
+        .work img {
+            width: 100%;
+            max-width: 400px;
+            /* Optional: cap width on large screens */
+            height: 300px;
+            object-fit: cover;
+            object-position: center;
+            border-radius: 10px;
+            display: block;
+            transition: transform 0.5s;
+        }
+
+        .layer {
+            width: 100%;
+            height: 0;
+            background: linear-gradient(rgba(0, 0, 0, 0.6), #ff004f);
+            border-radius: 10px;
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            padding: 0 40px;
+            text-align: center;
+            font-size: 14px;
+            transition: height 0.5s;
+        }
+
+        .layer h3 {
+            font-weight: 500;
+            margin-bottom: 20px;
+            color: white;
+        }
+
+        .layer a {
+            margin-top: 20px;
+            color: #ff004f;
+            text-decoration: none;
+            font-size: 18px;
+            line-height: 60px;
+            background: #fff;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            text-align: center;
+        }
+
+        .work:hover img {
+            transform: scale(1.1);
+        }
+
+        .work:hover .layer {
+            height: 100%
+        }
+
+        .btn {
+            display: block;
+            margin: 50px auto;
+            width: fit-content;
+            border: 1px solid #ff004f;
+            padding: 14px 50px;
+            border-radius: 6px;
+            text-decoration: none;
+            color: #fff;
+            transition: background 0.5s;
+        }
+
+        .btn:hover {
+            background: #ff004f;
+        }
+
+        /* Contact Section */
+        #contact {
+            padding: 80px 0 0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .contact-container {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+
+        .contact-left {
+            flex-basis: 35%;
+        }
+
+        .contact-right {
+            flex-basis: 60%;
+        }
+
+        .contact-left p {
+            margin-top: 30px;
+        }
+
+        .contact-left p i {
+            color: #ff004f;
+            margin-right: 15px;
+            font-size: 25px;
+        }
+
+        .social-icons {
+            margin-top: 30px;
+        }
+
+        .social-icons a {
+            text-decoration: none;
+            font-size: 30px;
+            margin-right: 15px;
+            color: #ababab;
+            display: inline-block;
+            transition: transform 0.5s;
+        }
+
+        .social-icons a:hover {
+            color: #ff004f;
+            transform: translateY(-5px);
+        }
+
+        .btn.btn2 {
+            display: inline-block;
+            background: #ff004f;
+            border: none;
+            cursor: pointer;
+        }
+
+        .contact-right form {
+            width: 100%;
+        }
+
+        form input,
+        form textarea {
+            width: 100%;
+            border: 0;
+            outline: none;
+            background: #262626;
+            padding: 15px;
+            margin: 15px 0;
+            color: #fff;
+            font-size: 18px;
+            border-radius: 6px;
+        }
+
+        form .btn2 {
+            padding: 14px 60px;
+            font-size: 18px;
+            margin-top: 20px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .btn2 .spinner {
+            display: none;
+            width: 20px;
+            height: 20px;
+            border: 2px solid transparent;
+            border-top: 2px solid white;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        .btn2.loading .spinner {
+            display: inline-block;
+        }
+
+        .btn2.loading span {
+            opacity: 0;
+        }
+
+        /* Coffee Button */
+        .coffee-btn {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 20px;
+            padding: 12px 24px;
+            background: #ffdd00;
+            color: #000;
+            text-decoration: none;
+            font-weight: 600;
+            border-radius: 6px;
+            width: fit-content;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .coffee-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 4px 12px rgba(255, 221, 0, 0.4);
+        }
+
+        .coffee-btn i {
+            font-size: 20px;
+        }
+
+        /* Copyright */
+        .copyright {
+            width: 100%;
+            text-align: center;
+            padding: 20px 0;
+            background: #262626;
+            font-weight: 300;
+            margin: 0;
+            position: static;
+            border-top: 1px solid #333;
+        }
+
+        .copyright i {
+            color: #ff004f;
+        }
+
+        /* Mobile Responsive */
+        nav .fa-bars,
+        nav .fa-times {
+            display: none;
+        }
+
+        @media only screen and (max-width: 600px) {
+            #header {
+                background-image: url('./assets/images/phone-background.png');
+            }
+
+            .header-text {
+                margin-top: 100%;
+                font-size: 16px;
+            }
+
+            .header-text h1 {
+                font-size: 30px;
+            }
+
+            .about-col-1 img {
+                width: 70%;
+                margin: 0 auto;
+            }
+
+            nav .fa-bars {
+                display: block;
+                font-size: 25px;
+                cursor: pointer;
+            }
+
+            nav ul {
+                background: #ff004f;
+                position: fixed;
+                top: 0;
+                right: -200px;
+                width: 200px;
+                height: 100vh;
+                padding-top: 50px;
+                z-index: 1000;
+                transition: right 0.5s;
+            }
+
+            nav ul li {
+                display: block;
+                margin: 25px;
+            }
+
+            nav ul .fa-times {
+                display: block;
+                position: absolute;
+                top: 25px;
+                left: 25px;
+                cursor: pointer;
+                font-size: 25px;
+                color: #fff;
+            }
+
+            .sub-title {
+                font-size: 40px;
+            }
+
+            .about-col-1,
+            .about-col-2 {
+                flex-basis: 100%;
+            }
+
+            .about-col-1 {
+                margin-bottom: 30px;
+                display: flex;
+                justify-content: center;
+            }
+
+            .tab-links {
+                margin-right: 15px;
+                font-size: 15px;
+            }
+
+            .contact-left,
+            .contact-right {
+                flex-basis: 100%;
+            }
+
+            .contact-container {
+                flex-direction: column;
+                gap: 30px;
+            }
+
+            .copyright {
+                font-size: 14px;
+                padding: 15px 0;
+            }
+        }
+
+        #about,
+        #services,
+        #portfolio {
+            min-height: 100vh;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Toast Notification -->
+    <div id="toast"></div>
+
+    <div id="header">
+        <div class="container">
+            <nav>
+                <h1 class="logo">Pradyumna<span>.</span></h1>
+                <ul id="sidemenu">
+                    <li><a href="#header">Home</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#portfolio">Portfolio</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                    <i class="fas fa-times" onclick="closemenu()"></i>
+                </ul>
+                <i class="fas fa-bars" onclick="openmenu()"></i>
+            </nav>
+            <div class="header-text">
+                <h1>Hi, I'm <span>Pradyumna <br></span></h1>
+                <p>Aspiring Software Engineer & Data analysts</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="about">
+        <div class="container">
+            <div class="row">
+                <div class="about-col-1">
+                    <img src="./assets/images/me.png" alt="Me Image">
+                </div>
+                <div class="about-col-2">
+                    <h1 class="sub-title">About Me</h1>
+                    <p>I'm Pradyumna Senapati — a 3rd year engineering student at Dayananda sagar university Aspiring of
+                        Software engineer and Data analyst</p>
+                    <div class="tab-titles">
+                        <p class="tab-links active-link" onclick="opentab('skills')">Skills</p>
+                        <p class="tab-links" onclick="opentab('experience')">Experience</p>
+                        <p class="tab-links" onclick="opentab('education')">Education</p>
+                        <p class="tab-links" onclick="opentab('certifications')">Certifications</p>
+                    </div>
+                    <div class="tab-contents active-tab" id="skills">
+                        <ul>
+                            <li><span>Full-Stack Development</span>Python, Html, CSS, JS</li>
+                            <li><span>DSA</span>C</li>
+                            <li><span>Linux</span></li>
+                            <li><span>C </span></li>
+                            <li><span>Data Analytics</span>Excel, Tableau, Forage simulations, Machine Learning, Python
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="tab-contents" id="experience">
+                        <ul>
+                            <li><span>Oct 2025</span>Deloitte Australia — Data Analytics and Job Simulation
+                            </li>
+                            <li><span>Oct-Nov 2025</span>Full Stack Web Development Intern at Future Interns</li>
+                            <li><span>Oct-Nov2025</span>Data Science Intern at Future Interns</li>
+                            <li><span>Oct 2025-Apr 2026</span>Data Analyst Intern at Unified Mentoring</li>
+                        </ul>
+                    </div>
+                    <div class="tab-contents" id="education">
+                        <ul>
+                            <li><span>2023-2027</span>Bachelor of technology(B.Tech), Dayananda sagar university,
+                                3rd year on going student</li>
+                            <li><span>2021–2023</span>PUC in Science (CGPA: 5.8), KBDAV College,</li>
+                        </ul>
+                    </div>
+                    <div class="tab-contents" id="certifications">
+                        <ul>
+                            <li><span>Simplilearn</span>Data analyst(CMicrosoft)</li>
+                            <li><span>Google & Kaggle</span>AI Agent Development (5-Day)</li>
+                            <li><span>Cursa</span>C sharp full course (Bro code)</li>
+                            <li><span>NCC</span>Sergeant (C Certificates)</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="services">
+        <div class="container">
+            <h1 class="sub-title">My Services</h1>
+            <div class="services-list">
+                <div>
+                    <i class="fas fa-pencil-ruler"></i>
+                    <h2>Real time projects</h2>
+                    <p>using c,python,html,css,javascript.</p>
+                </div>
+                <div>
+                    <i class="fas fa-mobile-alt"></i>
+                    <h2>MobileApp Development</h2>
+                    <p>I build cross-platform mobile applications using Flutter and modern UI frameworks.</p>
+                </div>
+                <div>
+                    <i class="fas fa-code"></i>
+                    <h2>Web Development</h2>
+                    <p>I develop responsive and full-stack websites using Html, CSS, Node.js, Express.js, and modern
+                        tools.</p>
+                </div>
+                <div>
+                    <i class="fas fa-paint-brush"></i>
+                    <h2>Data Analytics</h2>
+                    <p>I use to do data analytics works using Excel, Tableau, Forage simulations, Machine Learning,
+                        Python.</p>
+                </div>
+                <div>
+                    <i class="fas fa-video"></i>
+                    <h2>Video Editing</h2>
+                    <p>I edit engaging videos for social media, business promotions, and content creators.</p>
+                </div>
+                <div>
+                    <i class="fas fa-robot"></i>
+                    <h2>AI Content Generation</h2>
+                    <p>I create high-quality AI-powered content such as blogs, posts, scripts, and marketing text.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="portfolio">
+        <div class="container">
+            <h1 class="sub-title">My Work</h1>
+            <div class="work-list">
+                <div class="work">
+                    <img src="./assets/images/cafe.png" alt="HAPPY BEAN CAFE">
+                    <div class="layer">
+                        <h3>browse buy bag</h3>
+                        <p>Small browse bag websiite where You can order foods. Built using FSD</p>
+                        <a href="https://browse-buy-bag.lovable.app" target="_blank"><i class="fas fa-link"></i></a>
+                    </div>
+                </div>
+                <div class="work">
+                    <img src="./assets/images/tracker.png" alt="Campgain tracker">
+                    <div class="layer">
+                        <h3>Campgain tracker</h3>
+                        <p>A campaign tracker website where You can track your campaign.</p>
+                        <a href="https://social-pulse-dash-13.lovable.app" target="_blank"><i
+                                class="fas fa-link"></i></a>
+                    </div>
+                </div>
+                <div class="work">
+                    <img src="./assets/images/dementia.png" alt="Voice Synthesizer">
+                    <div class="layer">
+                        <h3>Voice Synthesizer</h3>
+                        <p>AI-powered memory support tool with caregiver analytics. Uses Flask + Firebase + DeepFace.
+                        </p>
+                        <a href="https://lovesome-speech.lovable.app" target="_blank"><i class="fas fa-link"></i></a>
+                    </div>
+                </div>
+            </div>
+            <a href="./projects.html" class="btn">See more</a>
+        </div>
+    </div>
+
+    <div id="contact">
+        <div class="container contact-container">
+            <div class="contact-left">
+                <h1 class="sub-title">Contact Me</h1>
+                <p><i class="fas fa-paper-plane"></i>pradyumnasenapati79@gmail.com</p>
+                <div class="social-icons">
+                    <a href="https://www.instagram.com/pradyumnasenapati143/" target="_blank"><i
+                            class="fab fa-instagram"></i></a>
+                    <a href="https://www.linkedin.com/in/pradyumna-senapati-229505337" target="_blank"><i
+                            class="fab fa-linkedin"></i></a>
+                    <a href="https://github.com/Pradyumna-jse" target="_blank"><i class="fab fa-github"></i></a>
+                </div>
+                <a href="https://buymeacoffee.com/ajmal.uk" class="coffee-btn" target="_blank">
+                    <i class="fas fa-coffee"></i> Buy Me a Coffee
+                </a>
+                <a href="./assets/Pradyumna_Senapati_Resume.pdf" class="btn btn2" style="margin-top: 20px;">Download
+                    CV</a>
+            </div>
+            <div class="contact-right">
+                <form name="contact-form" class="contact-form">
+                    <input type="text" name="name" placeholder="Your Name" required>
+                    <input type="email" name="email" placeholder="Your Email" required>
+                    <textarea name="message" rows="6" placeholder="Your Message" required></textarea>
+                    <button type="submit" class="btn btn2">
+                        <span>Submit</span>
+                        <div class="spinner"></div>
+                    </button>
+                </form>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>Copyright © Pradyumna Senapati. Made with <i class="fas fa-heart"></i></p>
+        </div>
+    </div>
+
+    <script>
+        // Tab switching logic
+        function opentab(tabname) {
+            const tablinks = document.getElementsByClassName("tab-links");
+            const tabcontents = document.getElementsByClassName("tab-contents");
+            for (let tablink of tablinks) {
+                tablink.classList.remove("active-link");
+            }
+            for (let tabcontent of tabcontents) {
+                tabcontent.classList.remove("active-tab");
+            }
+            event.currentTarget.classList.add("active-link");
+            document.getElementById(tabname).classList.add("active-tab");
+        }
+
+        // Mobile Menu
+        var sidemenu = document.getElementById('sidemenu');
+        function openmenu() {
+            sidemenu.style.right = "0";
+        }
+        function closemenu() {
+            sidemenu.style.right = "-200px";
+        }
+
+        // Toast
+        function showToast(message, isSuccess) {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.className = `show ${isSuccess ? 'success' : 'error'}`;
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+
+        // Form Submission with Loading & Toast
+        const scriptURL = 'https://script.google.com/macros/s/AKfycbxSpUI78MBNg7B7QAg_0gSiADNTljJ-OXqw9JWJiKDb51z-CXxmxvVMnzjfGGz88_iA/exec';
+        const form = document.forms['contact-form'];
+        const submitBtn = form.querySelector('.btn2');
+
+        form.addEventListener('submit', e => {
+            e.preventDefault();
+            submitBtn.classList.add('loading');
+
+            fetch(scriptURL, { method: 'POST', body: new FormData(form) })
+                .then(response => {
+                    return response.text().then(text => {
+                        try { return JSON.parse(text); } catch (err) { return text; }
+                    });
+                })
+                .then(result => {
+                    showToast('Message sent successfully! 🎉', true);
+                    form.reset();
+                })
+                .catch(error => {
+                    console.error('Error!', error);
+                    showToast('Failed to send message. Please try again.', false);
+                })
+                .finally(() => {
+                    submitBtn.classList.remove('loading');
+                });
+        });
+    </script>
+</body>
+
+</html>
